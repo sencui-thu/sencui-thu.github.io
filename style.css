@@ -596,8 +596,6 @@ span.venue, span.highlight { padding-right: 0; font-size: 0.95em; }
 .hs-meta b { color: #c0392b; }
 .hs-title { font-size: 1.25em; line-height: 1.35; margin: 0 0 6px; color: #0f3460; }
 .hs-title a { color: inherit; }
-.hs-authors { font-size: .88em; color: #6e6e6e; margin-bottom: 8px; }
-.hs-desc { font-size: .92em; color: #333; margin: 0 0 10px; }
 .hs-links { display: flex; flex-wrap: wrap; gap: 14px; }
 .hs-link { font-size: .9em; font-weight: 600; color: #0055AA; }
 .hs-dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
