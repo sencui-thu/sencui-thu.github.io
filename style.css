@@ -579,7 +579,7 @@ span.venue, span.highlight { padding-right: 0; font-size: 0.95em; }
 .hs-slide {
   grid-area: 1 / 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 24px;
   align-items: center;
   padding: 16px;
@@ -592,9 +592,10 @@ span.venue, span.highlight { padding-right: 0; font-size: 0.95em; }
 }
 .hs-slide.active { opacity: 1; visibility: visible; }
 .hs-figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
-.hs-meta { font-size: .82em; letter-spacing: .06em; text-transform: uppercase; color: #6b7686; margin-bottom: 6px; }
+.hs-meta { display: flex; align-items: center; gap: 10px; font-size: .82em; letter-spacing: .06em; text-transform: uppercase; color: #6b7686; margin-bottom: 8px; }
+.hs-badge { display: inline-block; background: #c0392b; color: #fff; font-size: .82em; font-weight: 700; letter-spacing: .08em; padding: 2px 9px; border-radius: 10px; }
 .hs-meta b { color: #c0392b; }
-.hs-title { font-size: 1.25em; line-height: 1.35; margin: 0 0 6px; color: #0f3460; }
+.hs-title { font-size: 1.55em; font-weight: 700; line-height: 1.3; margin: 0 0 12px; color: #0f3460; }
 .hs-title a { color: inherit; }
 .hs-links { display: flex; flex-wrap: wrap; gap: 14px; }
 .hs-link { font-size: .9em; font-weight: 600; color: #0055AA; }
@@ -603,5 +604,5 @@ span.venue, span.highlight { padding-right: 0; font-size: 0.95em; }
 .hs-dot.active { background: #003366; }
 @media only screen and (max-width: 800px) {
   .hs-slide { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
-  .hs-title { font-size: 1.1em; }
+  .hs-title { font-size: 1.25em; }
 }
