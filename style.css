@@ -574,7 +574,7 @@ span.venue, span.highlight { padding-right: 0; font-size: 0.95em; }
 }
 
 /* Featured carousel (bigeye-lab style): image + copy, auto-rotating. */
-.hs { margin: 0 0 14px; }
+.hs { margin: 0 0 14px; position: relative; }
 .hs-track { display: grid; }
 .hs-slide {
   grid-area: 1 / 1;
@@ -605,4 +605,30 @@ span.venue, span.highlight { padding-right: 0; font-size: 0.95em; }
 @media only screen and (max-width: 800px) {
   .hs-slide { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
   .hs-title { font-size: 1.25em; }
+}
+
+.hs-edge {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: rgba(0, 51, 102, 0.45);
+  color: #fff;
+  font-size: 1.05em;
+  cursor: pointer;
+  z-index: 3;
+  opacity: .8;
+  transition: background .2s ease, opacity .2s ease;
+}
+.hs-edge:hover, .hs-edge:focus-visible { background: rgba(0, 51, 102, 0.85); opacity: 1; }
+.hs-prev { left: 0; border-radius: 0 6px 6px 0; }
+.hs-next { right: 0; border-radius: 6px 0 0 6px; }
+@media only screen and (max-width: 800px) {
+  .hs-edge { width: 26px; height: 44px; font-size: .9em; }
 }
