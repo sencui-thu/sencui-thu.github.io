@@ -46,8 +46,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/font-awesome.min.css?v=11" type="text/css" />
-  <link rel="stylesheet" href="style.css?v=11" type="text/css" />
+  <link rel="stylesheet" href="css/font-awesome.min.css?v=12" type="text/css" />
+  <link rel="stylesheet" href="style.css?v=12" type="text/css" />
 </head>
 <body>
 
@@ -107,6 +107,49 @@
       </div>
     </section>
 
+    <section class="content hs" id="highlight" aria-label="Featured work">
+      <div class="hs-track">
+        <article class="hs-slide active" data-slide="0">
+          <div class="hs-figure"><img src="images/etherwm.png" alt="EtherWM overview"></div>
+          <div class="hs-copy">
+            <div class="hs-meta">WorldOracle 2026 &middot; <b>#1 on both leaderboards</b></div>
+            <h2 class="hs-title"><a href="https://arxiv.org/abs/2612.26939">EtherWM: Large Video Models for Minute-Long Robot World Modeling</a></h2>
+            <div class="hs-authors">Shiqin Nie, Junyu Wu, Youyi Kou, Xiang Liu, &hellip;, Sen Cui, Changshui Zhang</div>
+            <p class="hs-desc">EtherWM tops both WorldOracle leaderboards, taking first place on both tracks. It adapts a 33B video backbone to minute-long action-conditioned robot world modeling with explicit transition prediction and learned flow correction.</p>
+            <div class="hs-links">
+              <a class="hs-link" href="https://arxiv.org/abs/2612.26939">Paper &rarr;</a>
+              <a class="hs-link" href="https://worldoracle-benchmark.github.io/leaderboard.html">WorldOracle leaderboard &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="hs-slide" data-slide="1">
+          <div class="hs-figure"><img src="images/ihwm.png" alt="I-HWM figure"></div>
+          <div class="hs-copy">
+            <div class="hs-meta">AAAI 2027</div>
+            <h2 class="hs-title">Two papers accepted at AAAI 2027</h2>
+            <div class="hs-authors">ElasticTTT &middot; I-HWM</div>
+            <p class="hs-desc">ElasticTTT: Prior-Preserving Test-Time Tuning for Video Editing; I-HWM: Identifiable Phase Space for Hamiltonian World Models.</p>
+            <div class="hs-links"><a class="hs-link" href="#publications">See publications &rarr;</a></div>
+          </div>
+        </article>
+        <article class="hs-slide" data-slide="2">
+          <div class="hs-figure"><img src="images/latent-dynamics.png" alt="Hamiltonian world models"></div>
+          <div class="hs-copy">
+            <div class="hs-meta">Citation</div>
+            <h2 class="hs-title">Our Hamiltonian world model work is cited by LeHami</h2>
+            <div class="hs-authors">Yann LeCun's group &middot; 2026</div>
+            <p class="hs-desc">LeHami: Symplectic Latent Dynamics for World Models (Romina Yalovetzky, Randall Balestriero, Yann LeCun) cites our work on Hamiltonian world models.</p>
+            <div class="hs-links"><a class="hs-link" href="https://arxiv.org/abs/2610.15267">See LeHami &rarr;</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="hs-dots" role="tablist" aria-label="Highlights">
+        <button class="hs-dot active" type="button" aria-label="Slide 1"></button>
+        <button class="hs-dot" type="button" aria-label="Slide 2"></button>
+        <button class="hs-dot" type="button" aria-label="Slide 3"></button>
+      </div>
+    </section>
+
             <div class="recruit-block">
       <p class="recruit-note">🎓 <b>Recruiting:</b> Looking for postdocs, research interns, undergraduates, and collaborators to join our research on <b>world models</b>, <b>embodied intelligence</b>, and <b>physical RSI systems</b>.</p>
       <ul class="recruit-list">
@@ -118,15 +161,6 @@
         <li><b>Outcomes:</b> first-author or co-authorship on top publications; opportunity to lead large frontier research projects.</li>
       </ul>
       <p class="recruit-apply">📩&nbsp;To&nbsp;apply, email <a href="mailto:cuis@mail.tsinghua.edu.cn">cuis@mail.tsinghua.edu.cn</a> with your CV, transcript, and a representative project. We usually reply within one week.</p>
-    </div>
-
-    <div class="promo-marquee" aria-label="Latest highlight">
-      <div class="promo-track">
-        <a class="promo-item" href="https://worldoracle-benchmark.github.io/leaderboard.html">🏆 EtherWM tops both WorldOracle leaderboards — #1 on both tracks</a>
-        <a class="promo-item" href="https://worldoracle-benchmark.github.io/leaderboard.html">🏆 EtherWM tops both WorldOracle leaderboards — #1 on both tracks</a>
-        <a class="promo-item" href="https://worldoracle-benchmark.github.io/leaderboard.html">🏆 EtherWM tops both WorldOracle leaderboards — #1 on both tracks</a>
-        <a class="promo-item" href="https://worldoracle-benchmark.github.io/leaderboard.html">🏆 EtherWM tops both WorldOracle leaderboards — #1 on both tracks</a>
-      </div>
     </div>
 
     <section class="content anchor" id="about">
@@ -695,5 +729,30 @@
 
   </div>
 
+<script>
+(function () {
+  var slides = document.querySelectorAll('.hs-slide');
+  if (slides.length < 2) return;
+  var dots = document.querySelectorAll('.hs-dot');
+  var i = 0, timer = null;
+  function show(n) {
+    slides[i].classList.remove('active');
+    if (dots[i]) dots[i].classList.remove('active');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('active');
+    if (dots[i]) dots[i].classList.add('active');
+  }
+  function start() { if (timer) clearInterval(timer); timer = setInterval(function () { show(i + 1); }, 7000); }
+  Array.prototype.forEach.call(dots, function (d, k) {
+    d.addEventListener('click', function () { show(k); start(); });
+  });
+  var box = document.querySelector('.hs-track');
+  if (box) {
+    box.addEventListener('mouseenter', function () { if (timer) clearInterval(timer); });
+    box.addEventListener('mouseleave', start);
+  }
+  start();
+})();
+</script>
 </body>
 </html>

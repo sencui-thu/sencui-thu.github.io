@@ -46,8 +46,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/font-awesome.min.css?v=11" type="text/css" />
-  <link rel="stylesheet" href="style.css?v=11" type="text/css" />
+  <link rel="stylesheet" href="css/font-awesome.min.css?v=12" type="text/css" />
+  <link rel="stylesheet" href="style.css?v=12" type="text/css" />
 </head>
 <body>
 
@@ -107,6 +107,49 @@
       </div>
     </section>
 
+    <section class="content hs" id="highlight" aria-label="最新亮点">
+      <div class="hs-track">
+        <article class="hs-slide active" data-slide="0">
+          <div class="hs-figure"><img src="images/etherwm.png" alt="EtherWM 总览示意图"></div>
+          <div class="hs-copy">
+            <div class="hs-meta">WorldOracle 2026 &middot; <b>两大榜单均位列第一</b></div>
+            <h2 class="hs-title"><a href="https://arxiv.org/abs/2612.26939">EtherWM: Large Video Models for Minute-Long Robot World Modeling</a></h2>
+            <div class="hs-authors">Shiqin Nie, Junyu Wu, Youyi Kou, Xiang Liu, &hellip;, Sen Cui, Changshui Zhang</div>
+            <p class="hs-desc">EtherWM 登顶 WorldOracle 两大榜单第一。它基于 33B 视频基座模型，通过显式转移预测与学习式流修正，实现分钟级的动作条件机器人世界建模。</p>
+            <div class="hs-links">
+              <a class="hs-link" href="https://arxiv.org/abs/2612.26939">论文 &rarr;</a>
+              <a class="hs-link" href="https://worldoracle-benchmark.github.io/leaderboard.html">WorldOracle 榜单 &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="hs-slide" data-slide="1">
+          <div class="hs-figure"><img src="images/ihwm.png" alt="I-HWM 示意图"></div>
+          <div class="hs-copy">
+            <div class="hs-meta">AAAI 2027</div>
+            <h2 class="hs-title">两篇论文被 AAAI 2027 接收</h2>
+            <div class="hs-authors">ElasticTTT &middot; I-HWM</div>
+            <p class="hs-desc">ElasticTTT: Prior-Preserving Test-Time Tuning for Video Editing；I-HWM: Identifiable Phase Space for Hamiltonian World Models。</p>
+            <div class="hs-links"><a class="hs-link" href="#publications">查看论文列表 &rarr;</a></div>
+          </div>
+        </article>
+        <article class="hs-slide" data-slide="2">
+          <div class="hs-figure"><img src="images/latent-dynamics.png" alt="哈密顿世界模型"></div>
+          <div class="hs-copy">
+            <div class="hs-meta">引用</div>
+            <h2 class="hs-title">我们的哈密顿世界模型工作被 LeHami 引用</h2>
+            <div class="hs-authors">Yann LeCun 团队 &middot; 2026</div>
+            <p class="hs-desc">LeHami: Symplectic Latent Dynamics for World Models（Romina Yalovetzky, Randall Balestriero, Yann LeCun）引用了我们的哈密顿世界模型工作。</p>
+            <div class="hs-links"><a class="hs-link" href="https://arxiv.org/abs/2610.15267">查看 LeHami &rarr;</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="hs-dots" role="tablist" aria-label="亮点">
+        <button class="hs-dot active" type="button" aria-label="第 1 张"></button>
+        <button class="hs-dot" type="button" aria-label="第 2 张"></button>
+        <button class="hs-dot" type="button" aria-label="第 3 张"></button>
+      </div>
+    </section>
+
             <div class="recruit-block">
       <p class="recruit-note">🎓 <b>招人：</b> 诚招博士后、科研实习生、本科生与合作伙伴，共同开展<b>世界模型</b>、<b>具身智能</b>与<b>物理 RSI 系统</b>的研究。</p>
       <ul class="recruit-list">
@@ -118,15 +161,6 @@
         <li><b>收获：</b>以一作或共同一作在顶级会议上发表论文，有机会 lead 大型前沿创新课题。</li>
       </ul>
       <p class="recruit-apply">📩&nbsp;申请方式：请将简历、成绩单与代表性项目发送至 <a href="mailto:cuis@mail.tsinghua.edu.cn">cuis@mail.tsinghua.edu.cn</a>，我们通常一周内回复。</p>
-    </div>
-
-    <div class="promo-marquee" aria-label="最新亮点">
-      <div class="promo-track">
-        <a class="promo-item" href="https://worldoracle-benchmark.github.io/leaderboard.html">🏆 EtherWM 登顶 WorldOracle 两大榜单第一</a>
-        <a class="promo-item" href="https://worldoracle-benchmark.github.io/leaderboard.html">🏆 EtherWM 登顶 WorldOracle 两大榜单第一</a>
-        <a class="promo-item" href="https://worldoracle-benchmark.github.io/leaderboard.html">🏆 EtherWM 登顶 WorldOracle 两大榜单第一</a>
-        <a class="promo-item" href="https://worldoracle-benchmark.github.io/leaderboard.html">🏆 EtherWM 登顶 WorldOracle 两大榜单第一</a>
-      </div>
     </div>
 
     <section class="content anchor" id="about">
@@ -690,5 +724,30 @@
 
   </div>
 
+<script>
+(function () {
+  var slides = document.querySelectorAll('.hs-slide');
+  if (slides.length < 2) return;
+  var dots = document.querySelectorAll('.hs-dot');
+  var i = 0, timer = null;
+  function show(n) {
+    slides[i].classList.remove('active');
+    if (dots[i]) dots[i].classList.remove('active');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('active');
+    if (dots[i]) dots[i].classList.add('active');
+  }
+  function start() { if (timer) clearInterval(timer); timer = setInterval(function () { show(i + 1); }, 7000); }
+  Array.prototype.forEach.call(dots, function (d, k) {
+    d.addEventListener('click', function () { show(k); start(); });
+  });
+  var box = document.querySelector('.hs-track');
+  if (box) {
+    box.addEventListener('mouseenter', function () { if (timer) clearInterval(timer); });
+    box.addEventListener('mouseleave', start);
+  }
+  start();
+})();
+</script>
 </body>
 </html>

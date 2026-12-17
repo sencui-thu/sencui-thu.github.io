@@ -573,36 +573,37 @@ span.venue, span.highlight { padding-right: 0; font-size: 0.95em; }
   text-align: left;
 }
 
-/* Promo marquee above About: scrolling highlight of the latest work. */
-.promo-marquee {
-  max-width: 1000px;
-  margin: 0 auto 14px;
-  overflow: hidden;
-  background: linear-gradient(90deg, #003366, #1a5fb4);
-  border-radius: 8px;
-  color: #ffffff;
+/* Featured carousel (bigeye-lab style): image + copy, auto-rotating. */
+.hs { margin: 0 0 14px; }
+.hs-track { display: grid; }
+.hs-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 16px;
+  background: #f6f8fa;
+  border: 1px solid #e8ecf1;
+  border-radius: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s ease;
 }
-.promo-track {
-  display: flex;
-  width: max-content;
-  white-space: nowrap;
-  animation: promo-scroll 28s linear infinite;
-}
-.promo-item {
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.95em;
-  padding: 10px 44px;
-  text-decoration: none;
-}
-.promo-item:hover { text-decoration: underline; }
-@keyframes promo-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .promo-track { animation: none; }
-}
+.hs-slide.active { opacity: 1; visibility: visible; }
+.hs-figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.hs-meta { font-size: .82em; letter-spacing: .06em; text-transform: uppercase; color: #6b7686; margin-bottom: 6px; }
+.hs-meta b { color: #c0392b; }
+.hs-title { font-size: 1.25em; line-height: 1.35; margin: 0 0 6px; color: #0f3460; }
+.hs-title a { color: inherit; }
+.hs-authors { font-size: .88em; color: #6e6e6e; margin-bottom: 8px; }
+.hs-desc { font-size: .92em; color: #333; margin: 0 0 10px; }
+.hs-links { display: flex; flex-wrap: wrap; gap: 14px; }
+.hs-link { font-size: .9em; font-weight: 600; color: #0055AA; }
+.hs-dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.hs-dot { width: 9px; height: 9px; padding: 0; border: none; border-radius: 50%; background: #c9d3de; cursor: pointer; }
+.hs-dot.active { background: #003366; }
 @media only screen and (max-width: 800px) {
-  .promo-item { padding: 8px 28px; font-size: 0.85em; }
+  .hs-slide { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
+  .hs-title { font-size: 1.1em; }
 }
