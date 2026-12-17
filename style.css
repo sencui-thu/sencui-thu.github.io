@@ -572,3 +572,37 @@ span.venue, span.highlight { padding-right: 0; font-size: 0.95em; }
   color: #4a2b29;
   text-align: left;
 }
+
+/* Promo marquee above About: scrolling highlight of the latest work. */
+.promo-marquee {
+  max-width: 1000px;
+  margin: 0 auto 14px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #003366, #1a5fb4);
+  border-radius: 8px;
+  color: #ffffff;
+}
+.promo-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: promo-scroll 28s linear infinite;
+}
+.promo-item {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95em;
+  padding: 10px 44px;
+  text-decoration: none;
+}
+.promo-item:hover { text-decoration: underline; }
+@keyframes promo-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-track { animation: none; }
+}
+@media only screen and (max-width: 800px) {
+  .promo-item { padding: 8px 28px; font-size: 0.85em; }
+}
